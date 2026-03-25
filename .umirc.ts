@@ -9,7 +9,19 @@ export default defineConfig({
   layout: {
     title: '@umijs/max',
   },
+  proxy: {
+    '/nest': {
+      target: 'http://localhost:3000',
+      changeOrigin: true,
+      pathRewrite: { '^/nest': '' },
+    },
+  },
   routes: [
+    {
+      path: '/login',
+      component: './Login',
+      layout: false, // 不使用 ProLayout，全屏展示
+    },
     {
       path: '/',
       redirect: '/home',
@@ -25,9 +37,14 @@ export default defineConfig({
       component: './Access',
     },
     {
-      name: ' CRUD 示例',
+      name: 'CRUD 示例',
       path: '/table',
       component: './Table',
+    },
+    {
+      name: '用户管理',
+      path: '/users',
+      component: './Users',
     },
   ],
   npmClient: 'pnpm',
